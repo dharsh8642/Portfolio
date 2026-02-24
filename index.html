@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharshini G — Student Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b1020;--card:#121933;--accent:#6366f1;--accent2:#22d3ee;--text:#eef2ff;--muted:#a5b4fc;--border:rgba(99,102,241,.25)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Syne',sans-serif;background:radial-gradient(1200px 600px at 10% -10%,rgba(99,102,241,.15),transparent),var(--bg);color:var(--text)}
+
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:rgba(11,16,32,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:1000}
+.nav-logo{font-weight:900;letter-spacing:.08em;color:var(--accent2)}
+.nav-links{list-style:none;display:flex;gap:18px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem}
+.nav-links a:hover{color:var(--accent2)}
+
+section{padding:90px 6vw 70px}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:120px}
+.hero-label{display:inline-block;border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:.75rem;color:var(--accent2);margin-bottom:14px}
+.hero-name{font-family:'Playfair Display',serif;font-size:3.2rem;margin-bottom:10px}
+.hero-name .accent{color:var(--accent2)}
+.hero-title{font-family:'DM Mono',monospace;color:var(--muted);margin-bottom:14px}
+.hero-bio{max-width:520px;line-height:1.7;color:#c7d2fe}
+.hero-buttons{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+
+.btn{padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#020617}
+.btn-secondary{border:1px solid var(--border);color:var(--text)}
+.download-btn{background:linear-gradient(135deg,#f59e0b,#f97316);color:#020617;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700}
+
+.hero-photo-wrap{display:flex;justify-content:center}
+.photo-frame{width:280px;height:340px;border-radius:18px;padding:4px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.photo-inner{width:100%;height:100%;border-radius:14px;background:#020617;overflow:hidden;display:flex}
+
+.section-header{margin-bottom:40px}
+.section-title{font-family:'Playfair Display',serif;font-size:2.2rem}
+.section-title span{color:var(--accent2)}
+.section-tag{font-size:.75rem;color:var(--accent2);letter-spacing:.12em;margin-bottom:6px}
+.divider{width:60px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin-top:10px;border-radius:3px}
+
+.about-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.about-text p{line-height:1.8;color:#c7d2fe;margin-bottom:10px}
+
+.info-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.info-card-label{font-size:.7rem;color:var(--muted)}
+
+.skills-grid,.projects-grid,.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.skill-card,.project-card,.cert-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.skill-name,.project-title,.cert-name{font-weight:700}
+.skill-level,.project-desc,.cert-issuer{font-size:.85rem;color:#c7d2fe}
+
+.project-tech{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.tech-chip{border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:.7rem;color:var(--muted)}
+
+.timeline{border-left:2px solid var(--border);padding-left:20px}
+.timeline-item{margin-bottom:22px}
+.timeline-title{font-weight:700}
+.timeline-org,.timeline-desc{font-size:.85rem;color:#c7d2fe}
+
+.contact-links{display:flex;flex-direction:column;gap:12px}
+.contact-link{border:1px solid var(--border);border-radius:10px;padding:12px;text-decoration:none;color:var(--text);background:var(--card)}
+
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--border)}
+
+.fade-up{opacity:0;transform:translateY(20px);transition:.6s}
+.fade-up.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;text-align:center}
+.about-grid,.contact-grid{grid-template-columns:1fr}
+.hero-photo-wrap{order:-1}
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DG</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <div class="hero-label">Open for Internship & Training Opportunities</div>
+    <h1 class="hero-name">Dharshini <span class="accent">G</span></h1>
+
+    <p class="hero-title">// Computer Science & Engineering Student</p>
+
+    <p class="hero-bio">
+      I am a Computer Science and Engineering student at InfoCampus College of Engineering.
+      I am interested in Web Development and Internet of Things and I aim to build strong
+      technical and problem‑solving skills through academic projects and internships.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">Contact Me</a>
+      <a href="#projects" class="btn btn-secondary">View My Projects</a>
+
+      <!-- Resume download -->
+      <a href="./Dharshini.G (Resume) .pdf" download class="download-btn">Download Resume</a>
+    </div>
+  </div>
+
+  <!-- PHOTO AREA -->
+  <div class="hero-photo-wrap">
+    <div class="photo-frame">
+      <div class="photo-inner">
+
+        <!-- PLACE YOUR PHOTO FILE IN THE SAME FOLDER AS THIS HTML FILE -->
+        <!-- Rename your image as: myphoto.jpg  -->
+        <!-- Example: myphoto.jpg (passport size / clear photo) -->
+
+        <img src="./photo.jpg" alt="Dharshini G - Student Photo"
+             onerror="this.style.display='none';document.getElementById('photoHint').style.display='flex';"
+             style="width:100%;height:100%;object-fit:cover;border-radius:22px;">
+
+        <!-- Visible only if photo is not found -->
+        <div id="photoHint" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;color:#888;text-align:center;padding:20px;">
+          <strong>Upload your photo</strong><br>
+          Save your image as <b>myphoto.jpg</b><br>
+          and place it in this folder.
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-up">
+    <p class="section-tag">About Me</p>
+    <h2 class="section-title">Student <span>Profile</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>
+        I am Dharshini G, a Computer Science and Engineering student at InfoCampus College of Engineering.
+        I have basic knowledge in Java, Python, C and Full‑Stack Development.
+      </p>
+      <p>
+        I have actively participated in technical events such as paper presentations and hackathons.
+        My areas of interest include Internet of Things and Web Development.
+      </p>
+      <p>
+        I am looking for opportunities to improve my practical skills through real‑world projects
+        and internships.
+      </p>
+    </div>
+
+    <div class="info-cards fade-up">
+      <div class="info-card">
+        <div class="info-card-label">Degree</div>
+        <div class="info-card-value">B.E – Computer Science & Engineering</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">College</div>
+        <div class="info-card-value">InfoCampus College of Engineering</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">CGPA</div>
+        <div class="info-card-value">8.00</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Batch</div>
+        <div class="info-card-value">2023 – 2027</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Location</div>
+        <div class="info-card-value">Karur, Tamil Nadu</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Languages</div>
+        <div class="info-card-value">Tamil, English</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-up">
+    <p class="section-tag">Skills</p>
+    <h2 class="section-title">Technical <span>Skills</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-name">Java</div>
+      <div class="skill-level">Basic</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-name">Python</div>
+      <div class="skill-level">Basic</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-name">C Programming</div>
+      <div class="skill-level">Certified</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-name">Full Stack Development</div>
+      <div class="skill-level">Basic</div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-name">Internet of Things</div>
+      <div class="skill-level">Beginner</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-up">
+    <p class="section-tag">Academic & Mini Projects</p>
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card fade-up">
+      <h3 class="project-title">Wearable ECG & Heart Rate Monitoring System</h3>
+      <p class="project-desc">
+        Developed a wearable system to monitor ECG and heart rate in real time and transmit
+        health data to a mobile application using IoT concepts.
+      </p>
+      <div class="project-tech">
+        <span class="tech-chip">IoT</span>
+        <span class="tech-chip">Sensors</span>
+        <span class="tech-chip">Embedded Systems</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <h3 class="project-title">Online Banking Management System (React)</h3>
+      <p class="project-desc">
+        Built an admin dashboard for an online banking system with user management,
+        transactions, PDF mini‑statement download and self‑transfer functionality.
+      </p>
+      <div class="project-tech">
+        <span class="tech-chip">React</span>
+        <span class="tech-chip">JavaScript</span>
+        <span class="tech-chip">Frontend</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-up">
+      <h3 class="project-title">Payroll Management System</h3>
+      <p class="project-desc">
+        Designed a payroll system with salary automation, grade‑based hike logic,
+        attendance tracking and payslip generation.
+      </p>
+      <div class="project-tech">
+        <span class="tech-chip">PHP</span>
+        <span class="tech-chip">MySQL</span>
+        <span class="tech-chip">HTML & CSS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION & ACTIVITIES -->
+<section id="experience">
+  <div class="section-header fade-up">
+    <p class="section-tag">Education & Activities</p>
+    <h2 class="section-title">My <span>Education</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-title">B.E – Computer Science and Engineering</div>
+      <div class="timeline-org">InfoCampus College of Engineering (2023 – 2027)</div>
+      <div class="timeline-desc">CGPA: 8.00 (till 4th semester)</div>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-title">HSC</div>
+      <div class="timeline-org">SSV Higher Secondary School, Kodumudi</div>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-title">SSLC</div>
+      <div class="timeline-org">SSV Girls High School, Kodumudi</div>
+    </div>
+
+    <div class="timeline-item fade-up">
+      <div class="timeline-title">Paper Presentations</div>
+      <div class="timeline-desc">Participated at Kongu Engineering College and Sri Ramakrishna College of Engineering.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header fade-up">
+    <p class="section-tag">Certifications</p>
+    <h2 class="section-title">My <span>Certifications</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="certs-grid">
+
+    <div class="cert-card fade-up">
+      <div>
+        <div class="cert-name">C Programming</div>
+        <div class="cert-issuer">Certified</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-up">
+      <div>
+        <div class="cert-name">Full Stack Development (Basics)</div>
+        <div class="cert-issuer">Professional Certification</div>
+      </div>
+    </div>
+
+    <div class="cert-card fade-up">
+      <div>
+        <div class="cert-name">Overview of Data Visualization</div>
+        <div class="cert-issuer">Coursera</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-up">
+    <p class="section-tag">Contact</p>
+    <h2 class="section-title">Get in <span>Touch</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="contact-links fade-up">
+
+    <a href="mailto:Dharshvin2006@gmail.com" class="contact-link">Email : Dharshvin2006@gmail.com</a>
+
+    <a href="https://github.com/dharsh8642" target="_blank" class="contact-link">GitHub : dharsh8642</a>
+
+    <a href="https://www.linkedin.com/in/dharshini-g-370279290" target="_blank" class="contact-link">LinkedIn Profile</a>
+
+    <a href="tel:+918754038642" class="contact-link">Phone : +91 8754038642</a>
+
+    <a href="./Dharshini.G (Resume) .pdf" download class="download-btn">Download My Resume</a>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Dharshini G | Student Portfolio</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
